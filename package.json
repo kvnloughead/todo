@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "check": "npm run typecheck && npm run lint && npm run format:check",
     "docker:build": "docker build -t todo .",
-    "docker:run": "npm run docker:build && docker run --rm -p 3000:3000 todo"
+    "docker:run": "npm run docker:build && docker run --rm -p 3000:3000 todo",
+    "prepare": "husky"
   },
   "dependencies": {
     "express": "^5.3.0"
@@ -28,8 +29,17 @@
     "@types/node": "^24.19.5",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
     "typescript": "~6.0",
     "typescript-eslint": "^8.76.0"
+  },
+  "lint-staged": {
+    "*.{js,ts}": [
+      "eslint --max-warnings 0",
+      "prettier --write"
+    ],
+    "!(*.{js,ts})": "prettier --write --ignore-unknown"
   }
 }
